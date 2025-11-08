@@ -1,0 +1,2192 @@
+{
+	"info": {
+		"_postman_id": "8ca4c975-5bad-461b-8df6-83358149ee3c",
+		"name": "KPGP Gold",
+		"schema": "https://schema.getpostman.com/json/collection/v2.1.0/collection.json",
+		"_exporter_id": "39283775"
+	},
+	"item": [
+		{
+			"name": "language",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{url}}/languages",
+					"host": [
+						"{{url}}"
+					],
+					"path": [
+						"languages"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Langauge data",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{url}}/language/1",
+					"host": [
+						"{{url}}"
+					],
+					"path": [
+						"language",
+						"1"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Send Otp",
+			"request": {
+				"auth": {
+					"type": "noauth"
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"phone\": \"8888888888\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{url}}/send-otp",
+					"host": [
+						"{{url}}"
+					],
+					"path": [
+						"send-otp"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Send Otp user exists",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"phone\": \"8888888888\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/send-otp",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"send-otp"
+							]
+						}
+					},
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": "{\r\n    \"status\": \"success\",\r\n    \"data\": {\r\n        \"user_exists\": true,\r\n        \"otp_sent\": true,\r\n        \"message\": \"OTP sent successfully\",\r\n        \"otp\": 736945\r\n    }\r\n}"
+				},
+				{
+					"name": "Send Otp new user",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"phone\": \"8888888888\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/send-otp",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"send-otp"
+							]
+						}
+					},
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": "{\r\n    \"status\": \"success\",\r\n    \"data\": {\r\n        \"user_exists\": false,\r\n        \"otp_sent\": true,\r\n        \"message\": \"OTP sent successfully\",\r\n        \"otp\": 736945\r\n    }\r\n}"
+				}
+			]
+		},
+		{
+			"name": "Verify Otp",
+			"event": [
+				{
+					"listen": "test",
+					"script": {
+						"exec": [
+							"// Parse the response\r",
+							"var jsonData = pm.response.json();\r",
+							"\r",
+							"// Check if token exists in response\r",
+							"if (jsonData.status === \"success\" && jsonData.data.token) {\r",
+							"    // Save token to environment variable\r",
+							"    pm.environment.set(\"jwt_token\", jsonData.data.token);    \r",
+							"    console.log(\"✅ Token saved successfully!\");\r",
+							"    console.log(\"Token: \" + jsonData.data.token);\r",
+							"} else {\r",
+							"    console.log(\"❌ No token found in response\");\r",
+							"}"
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				},
+				{
+					"listen": "prerequest",
+					"script": {
+						"exec": [
+							""
+						],
+						"type": "text/javascript",
+						"packages": {},
+						"requests": {}
+					}
+				}
+			],
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"phone\": \"8888888888\",\r\n    \"otp\": \"736945\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{url}}/verify-otp",
+					"host": [
+						"{{url}}"
+					],
+					"path": [
+						"verify-otp"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Otp Expiers or invalid",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"phone\": \"8888888888\",\r\n    \"otp\": \"496760\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/verify-otp",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"verify-otp"
+							]
+						}
+					},
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": "{\r\n    \"status\": \"error\",\r\n    \"data\": \"Invalid or expired OTP\"\r\n}"
+				},
+				{
+					"name": "Verify Otp existing user",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"phone\": \"8888888888\",\r\n    \"otp\": \"496760\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/verify-otp",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"verify-otp"
+							]
+						}
+					},
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": "{\r\n    \"status\": \"success\",\r\n    \"data\": {\r\n        \"message\": \"Login successful\",\r\n        \"token\": \"eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOi8vMTI3LjAuMC4xOjgwMDAvYXBpL3ZlcmlmeS1vdHAiLCJpYXQiOjE3NjE1NjI0MjAsImV4cCI6MTc5MzA5ODQyMCwibmJmIjoxNzYxNTYyNDIwLCJqdGkiOiJKNUM2RHRKZGdWQ0hFcEVVIiwic3ViIjoiMTAiLCJwcnYiOiIyM2JkNWM4OTQ5ZjYwMGFkYjM5ZTcwMWM0MDA4NzJkYjdhNTk3NmY3IiwiY3VzdG9tZXJfaWQiOiJLUEdQL0dPTEQvMjUwMDciLCJwaG9uZSI6Ijg4ODg4ODg4ODgifQ.2rVtpiV4rt8Ot1w6rfNoPzxE0yt3BkQ9QmGntDBf-xs\",\r\n        \"profile_completed\": true,\r\n        \"user\": {\r\n            \"id\": 10,\r\n            \"customer_id\": \"KPGP/GOLD/25007\",\r\n            \"firstname\": \"Amit\",\r\n            \"lastname\": \"Kumar\",\r\n            \"email\": \"amit@example.com\",\r\n            \"phone\": \"8888888888\",\r\n            \"username\": \"amit5455\",\r\n            \"date_of_birth\": \"1995-05-15T00:00:00.000000Z\"\r\n        }\r\n    }\r\n}"
+				},
+				{
+					"name": "Verify Otp New User",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"phone\": \"8888888888\",\r\n    \"otp\": \"736945\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/verify-otp",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"verify-otp"
+							]
+						}
+					},
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": "{\r\n    \"status\": \"success\",\r\n    \"data\": {\r\n        \"message\": \"Login successful\",\r\n        \"token\": \"eyJ0eXAiOiJKV1QiLCJhbGciOiJIUzI1NiJ9.eyJpc3MiOiJodHRwOi8vMTI3LjAuMC4xOjgwMDAvYXBpL3ZlcmlmeS1vdHAiLCJpYXQiOjE3NjE1NjI0MjAsImV4cCI6MTc5MzA5ODQyMCwibmJmIjoxNzYxNTYyNDIwLCJqdGkiOiJKNUM2RHRKZGdWQ0hFcEVVIiwic3ViIjoiMTAiLCJwcnYiOiIyM2JkNWM4OTQ5ZjYwMGFkYjM5ZTcwMWM0MDA4NzJkYjdhNTk3NmY3IiwiY3VzdG9tZXJfaWQiOiJLUEdQL0dPTEQvMjUwMDciLCJwaG9uZSI6Ijg4ODg4ODg4ODgifQ.2rVtpiV4rt8Ot1w6rfNoPzxE0yt3BkQ9QmGntDBf-xs\",\r\n        \"profile_completed\": false,\r\n        \"user\": {\r\n            \"id\": 10,\r\n            \"customer_id\": \"KPGP/GOLD/25007\",\r\n            \"firstname\": \"null\",\r\n            \"lastname\": \"null\",\r\n            \"email\": \"null\",\r\n            \"phone\": \"8888888888\",\r\n            \"username\": \"user8888888888\",\r\n            \"date_of_birth\": \"null\"\r\n        }\r\n    }\r\n}"
+				}
+			]
+		},
+		{
+			"name": "User Registeration",
+			"request": {
+				"auth": {
+					"type": "bearer",
+					"bearer": [
+						{
+							"key": "token",
+							"value": "{{jwt_token}}",
+							"type": "string"
+						}
+					]
+				},
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"firstname\": \"Amit\",\r\n    \"lastname\": \"Kumar\",\r\n    \"email\": \"amit@example.com\",\r\n    \"date_of_birth\": \"1995-05-15\",\r\n    \"referral_code\": \"rahul1513\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{url}}/complete-profile",
+					"host": [
+						"{{url}}"
+					],
+					"path": [
+						"complete-profile"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "User Registeration",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"firstname\": \"Amit\",\r\n    \"lastname\": \"Kumar\",\r\n    \"email\": \"amit@example.com\",\r\n    \"date_of_birth\": \"1995-05-15\",\r\n    \"referral_code\": \"rahul1513\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/complete-profile",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"complete-profile"
+							]
+						}
+					},
+					"_postman_previewlanguage": "",
+					"header": [],
+					"cookie": [
+						{
+							"expires": "Invalid Date",
+							"domain": "",
+							"path": ""
+						}
+					],
+					"body": "{\r\n    \"status\": \"success\",\r\n    \"data\": {\r\n        \"message\": \"Profile completed successfully\",\r\n        \"user\": {\r\n            \"id\": 9,\r\n            \"customer_id\": \"KPGP/GOLD/25007\",\r\n            \"firstname\": \"Amit\",\r\n            \"lastname\": \"Kumar\",\r\n            \"email\": \"amit@example.com\",\r\n            \"username\": \"amit9517\",\r\n            \"phone\": \"8888888888\",\r\n            \"date_of_birth\": \"1995-05-15T00:00:00.000000Z\"\r\n        }\r\n    }\r\n}"
+				}
+			]
+		},
+		{
+			"name": "Get Profile Details",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{url}}/profile",
+					"host": [
+						"{{url}}"
+					],
+					"path": [
+						"profile"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Get Profile Details",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{url}}/profile",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"profile"
+							]
+						}
+					},
+					"_postman_previewlanguage": "",
+					"header": [],
+					"cookie": [
+						{
+							"expires": "Invalid Date",
+							"domain": "",
+							"path": ""
+						}
+					],
+					"body": "{\r\n    \"status\": \"success\",\r\n    \"data\": {\r\n        \"languages\": [\r\n            {\r\n                \"id\": 1,\r\n                \"name\": \"English\",\r\n                \"short_name\": \"en\",\r\n                \"flag\": \"http://127.0.0.1:8000/assets/admin/img/gold_log.png\",\r\n                \"rtl\": 0\r\n            }\r\n        ],\r\n        \"profile\": {\r\n            \"id\": 10,\r\n            \"customer_id\": \"KPGP/GOLD/25007\",\r\n            \"firstname\": \"Amit\",\r\n            \"lastname\": \"Kumar\",\r\n            \"username\": \"amit5455\",\r\n            \"email\": \"amit@example.com\",\r\n            \"language_id\": 1,\r\n            \"phone\": \"8888888888\",\r\n            \"phone_code\": \"91\",\r\n            \"country\": \"India\",\r\n            \"country_code\": \"IN\",\r\n            \"address\": \"123 Street Name\",\r\n            \"state\": \"Maharashtra\",\r\n            \"city\": \"Mumbai\",\r\n            \"zip_code\": \"400001\",\r\n            \"image\": \"http://127.0.0.1:8000/assets/upload/userProfile/abc123.avif\",\r\n            \"balance\": null,\r\n            \"profit_balance\": \"0.00\",\r\n            \"gold_balance\": \"0.000000\",\r\n            \"gold_profit\": \"0.000000\",\r\n            \"total_gold_profit\": \"0.00\",\r\n            \"gold_invest_amount\": \"0.00\",\r\n            \"documents_uploaded\": 0,\r\n            \"kyc_documents\": [],\r\n            \"pending_kyc_forms\": [\r\n                {\r\n                    \"kyc_id\": 15,\r\n                    \"kyc_name\": \"Aadhar Card\",\r\n                    \"required_documents\": [\r\n                        {\r\n                            \"field_name\": \"Aadhar\",\r\n                            \"field_label\": \"Aadhar\",\r\n                            \"required\": true\r\n                        }\r\n                    ],\r\n                    \"documents_count\": 1\r\n                }\r\n            ],\r\n            \"referral_code\": \"amit5455\",\r\n            \"referred_by\": null,\r\n            \"referral_stats\": {\r\n                \"total_referrals\": 0,\r\n                \"total_bonus_earned\": \"0.00\"\r\n            },\r\n            \"current_gold_price_per_gram\": \"11757.01\",\r\n            \"father_mother_wife_name\": \"Rajesh Kumar\",\r\n            \"date_of_birth\": \"1995-05-15\",\r\n            \"gender\": \"male\",\r\n            \"aadhar_number\": \"123456789012\",\r\n            \"pan_number\": \"ABCDE1234F\",\r\n            \"marital_status\": \"married\",\r\n            \"dependents\": 2,\r\n            \"upi_id\": \"amit@paytm\",\r\n            \"nationality\": \"indian\",\r\n            \"occupation_type\": \"private\",\r\n            \"organization_name\": \"ABC Company\",\r\n            \"designation\": \"Manager\",\r\n            \"net_worth\": \"1000000.00\",\r\n            \"annual_income\": {\r\n                \"salary\": \"500000.00\",\r\n                \"business\": \"0.00\",\r\n                \"agriculture\": \"0.00\",\r\n                \"investment\": \"50000.00\",\r\n                \"pension\": \"0.00\",\r\n                \"others\": \"0.00\",\r\n                \"total\": 550000\r\n            },\r\n            \"nominee\": {\r\n                \"name\": \"Priya Kumar\",\r\n                \"relationship\": \"Wife\",\r\n                \"age\": 28,\r\n                \"father_husband_name\": \"Amit Kumar\",\r\n                \"contact_number\": \"1234567890\",\r\n                \"mobile_number\": \"9876543210\",\r\n                \"aadhar_number\": \"987654321012\",\r\n                \"profile_picture\": \"http://127.0.0.1:8000/assets/upload/nominee/xyz789.avif\",\r\n                \"documents\": [],\r\n                \"pending_kyc_forms\": [\r\n                    {\r\n                        \"kyc_id\": 15,\r\n                        \"kyc_name\": \"Aadhar Card\",\r\n                        \"required_documents\": [\r\n                            {\r\n                                \"field_name\": \"Aadhar\",\r\n                                \"field_label\": \"Aadhar\",\r\n                                \"required\": true\r\n                            }\r\n                        ],\r\n                        \"documents_count\": 1\r\n                    }\r\n                ]\r\n            },\r\n            \"base_currency\": \"INR\",\r\n            \"currency_symbol\": \"₹\",\r\n            \"created_at\": \"2025-10-27T07:38:22.000000Z\"\r\n        }\r\n    }\r\n}"
+				}
+			]
+		},
+		{
+			"name": "Update Profile",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "firstname",
+							"value": "Amit",
+							"type": "text"
+						},
+						{
+							"key": "lastname",
+							"value": "Kumar",
+							"type": "text"
+						},
+						{
+							"key": "email",
+							"value": "amit@example.com",
+							"type": "text"
+						},
+						{
+							"key": "username",
+							"value": "amit5455",
+							"type": "text"
+						},
+						{
+							"key": "phone",
+							"value": "8888888888",
+							"type": "text"
+						},
+						{
+							"key": "phone_code",
+							"value": "91",
+							"type": "text"
+						},
+						{
+							"key": "country",
+							"value": "India",
+							"type": "text"
+						},
+						{
+							"key": "country_code",
+							"value": "IN",
+							"type": "text"
+						},
+						{
+							"key": "language",
+							"value": "1",
+							"type": "text"
+						},
+						{
+							"key": "address",
+							"value": "123 Street Name, City",
+							"type": "text"
+						},
+						{
+							"key": "state",
+							"value": "Maharashtraa",
+							"type": "text"
+						},
+						{
+							"key": "city",
+							"value": "Mumbai",
+							"type": "text"
+						},
+						{
+							"key": "zip_code",
+							"value": "400001",
+							"type": "text"
+						},
+						{
+							"key": "father_mother_wife_name",
+							"value": "Rajesh Kumar",
+							"type": "text"
+						},
+						{
+							"key": "date_of_birth",
+							"value": "1995-05-15",
+							"type": "text"
+						},
+						{
+							"key": "gender",
+							"value": "male",
+							"type": "text"
+						},
+						{
+							"key": "aadhar_number",
+							"value": "123456789012",
+							"type": "text"
+						},
+						{
+							"key": "pan_number",
+							"value": "ABCDE1234F",
+							"type": "text"
+						},
+						{
+							"key": "marital_status",
+							"value": "married",
+							"type": "text"
+						},
+						{
+							"key": "dependents",
+							"value": "2",
+							"type": "text"
+						},
+						{
+							"key": "upi_id",
+							"value": "amit@paytm",
+							"type": "text"
+						},
+						{
+							"key": "nationality",
+							"value": "indian",
+							"type": "text"
+						},
+						{
+							"key": "occupation_type",
+							"value": "private",
+							"type": "text"
+						},
+						{
+							"key": "organization_name",
+							"value": "ABC Company",
+							"type": "text"
+						},
+						{
+							"key": "designation",
+							"value": "Manager",
+							"type": "text"
+						},
+						{
+							"key": "net_worth",
+							"value": "1000000",
+							"type": "text"
+						},
+						{
+							"key": "annual_income_salary",
+							"value": "500000",
+							"type": "text"
+						},
+						{
+							"key": "annual_income_business",
+							"value": "0",
+							"type": "text"
+						},
+						{
+							"key": "annual_income_agriculture",
+							"value": "0",
+							"type": "text"
+						},
+						{
+							"key": "annual_income_investment",
+							"value": "50000",
+							"type": "text"
+						},
+						{
+							"key": "annual_income_pension",
+							"value": "0",
+							"type": "text"
+						},
+						{
+							"key": "annual_income_others",
+							"value": "0",
+							"type": "text"
+						},
+						{
+							"key": "nominee_name",
+							"value": "Priya Kumar",
+							"type": "text"
+						},
+						{
+							"key": "nominee_relationship",
+							"value": "Wife",
+							"type": "text"
+						},
+						{
+							"key": "nominee_age",
+							"value": "28",
+							"type": "text"
+						},
+						{
+							"key": "nominee_father_husband_name",
+							"value": "Amit Kumar",
+							"type": "text"
+						},
+						{
+							"key": "nominee_contact_number",
+							"value": "1234567890",
+							"type": "text"
+						},
+						{
+							"key": "nominee_mobile_number",
+							"value": "9876543210",
+							"type": "text"
+						},
+						{
+							"key": "nominee_aadhar_number",
+							"value": "987654321012",
+							"type": "text"
+						},
+						{
+							"key": "image",
+							"type": "file",
+							"src": "postman-cloud:///1f088a32-5387-4870-943b-9734ba62c61a"
+						},
+						{
+							"key": "nominee_profile_picture",
+							"type": "file",
+							"src": "postman-cloud:///1f088a30-fb1e-4950-b99b-93ec5592f047"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{url}}/update-profile",
+					"host": [
+						"{{url}}"
+					],
+					"path": [
+						"update-profile"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Case 1: Basic Info Only",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "firstname",
+									"value": "Amit",
+									"type": "text"
+								},
+								{
+									"key": "lastname",
+									"value": "sharma",
+									"description": "change",
+									"type": "text"
+								},
+								{
+									"key": "email",
+									"value": "amit@example.com",
+									"type": "text"
+								},
+								{
+									"key": "username",
+									"value": "amit5455",
+									"type": "text"
+								},
+								{
+									"key": "phone",
+									"value": "8888888888",
+									"type": "text"
+								},
+								{
+									"key": "phone_code",
+									"value": "91",
+									"type": "text"
+								},
+								{
+									"key": "country",
+									"value": "India",
+									"type": "text"
+								},
+								{
+									"key": "country_code",
+									"value": "IN",
+									"type": "text"
+								},
+								{
+									"key": "language",
+									"value": "1",
+									"type": "text"
+								},
+								{
+									"key": "address",
+									"value": "123 Street Name, City",
+									"type": "text"
+								},
+								{
+									"key": "state",
+									"value": "Maharashtraa",
+									"type": "text"
+								},
+								{
+									"key": "city",
+									"value": "Mumbai",
+									"type": "text"
+								},
+								{
+									"key": "zip_code",
+									"value": "400001",
+									"type": "text"
+								},
+								{
+									"key": "father_mother_wife_name",
+									"value": "Rajesh Kumar",
+									"type": "text"
+								},
+								{
+									"key": "date_of_birth",
+									"value": "1995-05-15",
+									"type": "text"
+								},
+								{
+									"key": "gender",
+									"value": "male",
+									"type": "text"
+								},
+								{
+									"key": "aadhar_number",
+									"value": "123456789012",
+									"type": "text"
+								},
+								{
+									"key": "pan_number",
+									"value": "ABCDE1234F",
+									"type": "text"
+								},
+								{
+									"key": "marital_status",
+									"value": "married",
+									"type": "text"
+								},
+								{
+									"key": "dependents",
+									"value": "2",
+									"type": "text"
+								},
+								{
+									"key": "upi_id",
+									"value": "amit@paytm",
+									"type": "text"
+								},
+								{
+									"key": "nationality",
+									"value": "indian",
+									"type": "text"
+								},
+								{
+									"key": "occupation_type",
+									"value": "private",
+									"type": "text"
+								},
+								{
+									"key": "organization_name",
+									"value": "ABC Company",
+									"type": "text"
+								},
+								{
+									"key": "designation",
+									"value": "Manager",
+									"type": "text"
+								},
+								{
+									"key": "net_worth",
+									"value": "1000000",
+									"type": "text"
+								},
+								{
+									"key": "annual_income_salary",
+									"value": "500000",
+									"type": "text"
+								},
+								{
+									"key": "annual_income_business",
+									"value": "0",
+									"type": "text"
+								},
+								{
+									"key": "annual_income_agriculture",
+									"value": "0",
+									"type": "text"
+								},
+								{
+									"key": "annual_income_investment",
+									"value": "50000",
+									"type": "text"
+								},
+								{
+									"key": "annual_income_pension",
+									"value": "0",
+									"type": "text"
+								},
+								{
+									"key": "annual_income_others",
+									"value": "0",
+									"type": "text"
+								},
+								{
+									"key": "nominee_name",
+									"value": "Priya Kumar",
+									"type": "text"
+								},
+								{
+									"key": "nominee_relationship",
+									"value": "Wife",
+									"type": "text"
+								},
+								{
+									"key": "nominee_age",
+									"value": "28",
+									"type": "text"
+								},
+								{
+									"key": "nominee_father_husband_name",
+									"value": "Amit Kumar",
+									"type": "text"
+								},
+								{
+									"key": "nominee_contact_number",
+									"value": "1234567890",
+									"type": "text"
+								},
+								{
+									"key": "nominee_mobile_number",
+									"value": "9876543210",
+									"type": "text"
+								},
+								{
+									"key": "nominee_aadhar_number",
+									"value": "987654321012",
+									"type": "text"
+								},
+								{
+									"key": "image",
+									"type": "file",
+									"src": "postman-cloud:///1f088a32-5387-4870-943b-9734ba62c61a"
+								},
+								{
+									"key": "nominee_profile_picture",
+									"type": "file",
+									"src": "postman-cloud:///1f088a30-fb1e-4950-b99b-93ec5592f047"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{url}}/update-profile",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"update-profile"
+							]
+						}
+					},
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": "{\r\n    \"status\": \"success\",\r\n    \"message\": \"Profile updated successfully\",\r\n    \"updated_fields\": {\r\n        \"lastname\": \"Sharma\"\r\n    },\r\n    \"total_updated\": 1\r\n}"
+				},
+				{
+					"name": "Case 2: Address Update",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "firstname",
+									"value": "Amit",
+									"type": "text"
+								},
+								{
+									"key": "lastname",
+									"value": "Kumar",
+									"type": "text"
+								},
+								{
+									"key": "email",
+									"value": "amit@example.com",
+									"type": "text"
+								},
+								{
+									"key": "username",
+									"value": "amit5455",
+									"type": "text"
+								},
+								{
+									"key": "phone",
+									"value": "8888888888",
+									"type": "text"
+								},
+								{
+									"key": "phone_code",
+									"value": "91",
+									"type": "text"
+								},
+								{
+									"key": "country",
+									"value": "India",
+									"type": "text"
+								},
+								{
+									"key": "country_code",
+									"value": "IN",
+									"type": "text"
+								},
+								{
+									"key": "language",
+									"value": "1",
+									"type": "text"
+								},
+								{
+									"key": "address",
+									"value": "123 Street Name, City",
+									"type": "text"
+								},
+								{
+									"key": "state",
+									"value": "Maharashtraa",
+									"description": "change",
+									"type": "text"
+								},
+								{
+									"key": "city",
+									"value": "Mumbai",
+									"description": "change",
+									"type": "text"
+								},
+								{
+									"key": "zip_code",
+									"value": "400001",
+									"description": "change",
+									"type": "text"
+								},
+								{
+									"key": "father_mother_wife_name",
+									"value": "Rajesh Kumar",
+									"type": "text"
+								},
+								{
+									"key": "date_of_birth",
+									"value": "1995-05-15",
+									"type": "text"
+								},
+								{
+									"key": "gender",
+									"value": "male",
+									"type": "text"
+								},
+								{
+									"key": "aadhar_number",
+									"value": "123456789012",
+									"type": "text"
+								},
+								{
+									"key": "pan_number",
+									"value": "ABCDE1234F",
+									"type": "text"
+								},
+								{
+									"key": "marital_status",
+									"value": "married",
+									"type": "text"
+								},
+								{
+									"key": "dependents",
+									"value": "2",
+									"type": "text"
+								},
+								{
+									"key": "upi_id",
+									"value": "amit@paytm",
+									"type": "text"
+								},
+								{
+									"key": "nationality",
+									"value": "indian",
+									"type": "text"
+								},
+								{
+									"key": "occupation_type",
+									"value": "private",
+									"type": "text"
+								},
+								{
+									"key": "organization_name",
+									"value": "ABC Company",
+									"type": "text"
+								},
+								{
+									"key": "designation",
+									"value": "Manager",
+									"type": "text"
+								},
+								{
+									"key": "net_worth",
+									"value": "1000000",
+									"type": "text"
+								},
+								{
+									"key": "annual_income_salary",
+									"value": "500000",
+									"type": "text"
+								},
+								{
+									"key": "annual_income_business",
+									"value": "0",
+									"type": "text"
+								},
+								{
+									"key": "annual_income_agriculture",
+									"value": "0",
+									"type": "text"
+								},
+								{
+									"key": "annual_income_investment",
+									"value": "50000",
+									"type": "text"
+								},
+								{
+									"key": "annual_income_pension",
+									"value": "0",
+									"type": "text"
+								},
+								{
+									"key": "annual_income_others",
+									"value": "0",
+									"type": "text"
+								},
+								{
+									"key": "nominee_name",
+									"value": "Priya Kumar",
+									"type": "text"
+								},
+								{
+									"key": "nominee_relationship",
+									"value": "Wife",
+									"type": "text"
+								},
+								{
+									"key": "nominee_age",
+									"value": "28",
+									"type": "text"
+								},
+								{
+									"key": "nominee_father_husband_name",
+									"value": "Amit Kumar",
+									"type": "text"
+								},
+								{
+									"key": "nominee_contact_number",
+									"value": "1234567890",
+									"type": "text"
+								},
+								{
+									"key": "nominee_mobile_number",
+									"value": "9876543210",
+									"type": "text"
+								},
+								{
+									"key": "nominee_aadhar_number",
+									"value": "987654321012",
+									"type": "text"
+								},
+								{
+									"key": "image",
+									"type": "file",
+									"src": "postman-cloud:///1f088a32-5387-4870-943b-9734ba62c61a"
+								},
+								{
+									"key": "nominee_profile_picture",
+									"type": "file",
+									"src": "postman-cloud:///1f088a30-fb1e-4950-b99b-93ec5592f047"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{url}}/update-profile",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"update-profile"
+							]
+						}
+					},
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": "{\r\n    \"status\": \"success\",\r\n    \"message\": \"Profile updated successfully\",\r\n    \"updated_fields\": {\r\n        \"city\": \"Pune\",\r\n        \"zip_code\": \"411001\",\r\n        \"address\": \"456 New Street\"\r\n    },\r\n    \"total_updated\": 3\r\n}"
+				},
+				{
+					"name": "Case 3: Nominee Details Update",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "firstname",
+									"value": "Amit",
+									"type": "text"
+								},
+								{
+									"key": "lastname",
+									"value": "Kumar",
+									"type": "text"
+								},
+								{
+									"key": "email",
+									"value": "amit@example.com",
+									"type": "text"
+								},
+								{
+									"key": "username",
+									"value": "amit5455",
+									"type": "text"
+								},
+								{
+									"key": "phone",
+									"value": "8888888888",
+									"type": "text"
+								},
+								{
+									"key": "phone_code",
+									"value": "91",
+									"type": "text"
+								},
+								{
+									"key": "country",
+									"value": "India",
+									"type": "text"
+								},
+								{
+									"key": "country_code",
+									"value": "IN",
+									"type": "text"
+								},
+								{
+									"key": "language",
+									"value": "1",
+									"type": "text"
+								},
+								{
+									"key": "address",
+									"value": "123 Street Name, City",
+									"type": "text"
+								},
+								{
+									"key": "state",
+									"value": "Maharashtraa",
+									"type": "text"
+								},
+								{
+									"key": "city",
+									"value": "Mumbai",
+									"type": "text"
+								},
+								{
+									"key": "zip_code",
+									"value": "400001",
+									"type": "text"
+								},
+								{
+									"key": "father_mother_wife_name",
+									"value": "Rajesh Kumar",
+									"type": "text"
+								},
+								{
+									"key": "date_of_birth",
+									"value": "1995-05-15",
+									"type": "text"
+								},
+								{
+									"key": "gender",
+									"value": "male",
+									"type": "text"
+								},
+								{
+									"key": "aadhar_number",
+									"value": "123456789012",
+									"type": "text"
+								},
+								{
+									"key": "pan_number",
+									"value": "ABCDE1234F",
+									"type": "text"
+								},
+								{
+									"key": "marital_status",
+									"value": "married",
+									"type": "text"
+								},
+								{
+									"key": "dependents",
+									"value": "2",
+									"type": "text"
+								},
+								{
+									"key": "upi_id",
+									"value": "amit@paytm",
+									"type": "text"
+								},
+								{
+									"key": "nationality",
+									"value": "indian",
+									"type": "text"
+								},
+								{
+									"key": "occupation_type",
+									"value": "private",
+									"type": "text"
+								},
+								{
+									"key": "organization_name",
+									"value": "ABC Company",
+									"type": "text"
+								},
+								{
+									"key": "designation",
+									"value": "Manager",
+									"type": "text"
+								},
+								{
+									"key": "net_worth",
+									"value": "1000000",
+									"type": "text"
+								},
+								{
+									"key": "annual_income_salary",
+									"value": "500000",
+									"type": "text"
+								},
+								{
+									"key": "annual_income_business",
+									"value": "0",
+									"type": "text"
+								},
+								{
+									"key": "annual_income_agriculture",
+									"value": "0",
+									"type": "text"
+								},
+								{
+									"key": "annual_income_investment",
+									"value": "50000",
+									"type": "text"
+								},
+								{
+									"key": "annual_income_pension",
+									"value": "0",
+									"type": "text"
+								},
+								{
+									"key": "annual_income_others",
+									"value": "0",
+									"type": "text"
+								},
+								{
+									"key": "nominee_name",
+									"value": "Priya Kumar",
+									"description": "change",
+									"type": "text"
+								},
+								{
+									"key": "nominee_relationship",
+									"value": "Wife",
+									"description": "change",
+									"type": "text"
+								},
+								{
+									"key": "nominee_age",
+									"value": "28",
+									"description": "change",
+									"type": "text"
+								},
+								{
+									"key": "nominee_father_husband_name",
+									"value": "Amit Kumar",
+									"type": "text"
+								},
+								{
+									"key": "nominee_contact_number",
+									"value": "1234567890",
+									"type": "text"
+								},
+								{
+									"key": "nominee_mobile_number",
+									"value": "9876543210",
+									"type": "text"
+								},
+								{
+									"key": "nominee_aadhar_number",
+									"value": "987654321012",
+									"type": "text"
+								},
+								{
+									"key": "image",
+									"type": "file",
+									"src": "postman-cloud:///1f088a32-5387-4870-943b-9734ba62c61a"
+								},
+								{
+									"key": "nominee_profile_picture",
+									"type": "file",
+									"src": "postman-cloud:///1f088a30-fb1e-4950-b99b-93ec5592f047"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{url}}/update-profile",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"update-profile"
+							]
+						}
+					},
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": "{\r\n    \"status\": \"success\",\r\n    \"message\": \"Profile updated successfully\",\r\n    \"updated_fields\": {\r\n        \"nominee_name\": \"Sneha Kumar\",\r\n        \"nominee_age\": 29,\r\n        \"nominee_mobile_number\": \"9999888877\"\r\n    },\r\n    \"total_updated\": 3\r\n}"
+				}
+			]
+		},
+		{
+			"name": "Submit Kyc",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "formdata",
+					"formdata": [
+						{
+							"key": "kyc_id",
+							"value": "15",
+							"type": "text"
+						},
+						{
+							"key": "Aadhar",
+							"type": "file",
+							"src": "postman-cloud:///1f088a30-fb1e-4950-b99b-93ec5592f047"
+						},
+						{
+							"key": "is_nominee",
+							"value": "1",
+							"type": "text"
+						}
+					]
+				},
+				"url": {
+					"raw": "{{url}}/submit-kyc",
+					"host": [
+						"{{url}}"
+					],
+					"path": [
+						"submit-kyc"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Submit Kyc Nominee",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "kyc_id",
+									"value": "15",
+									"type": "text"
+								},
+								{
+									"key": "Aadhar",
+									"type": "file",
+									"src": "postman-cloud:///1f088a30-fb1e-4950-b99b-93ec5592f047"
+								},
+								{
+									"key": "is_nominee",
+									"value": "1",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{url}}/submit-kyc",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"submit-kyc"
+							]
+						}
+					},
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": "{\r\n    \"status\": \"success\",\r\n    \"data\": \"Nominee KYC submitted successfully\"\r\n}"
+				},
+				{
+					"name": "Submit Kyc user",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": [
+								{
+									"key": "kyc_id",
+									"value": "15",
+									"type": "text"
+								},
+								{
+									"key": "Aadhar",
+									"type": "file",
+									"src": "postman-cloud:///1f088a30-fb1e-4950-b99b-93ec5592f047"
+								},
+								{
+									"key": "is_nominee",
+									"value": "0",
+									"type": "text"
+								}
+							]
+						},
+						"url": {
+							"raw": "{{url}}/submit-kyc",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"submit-kyc"
+							]
+						}
+					},
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": "{\r\n    \"status\": \"success\",\r\n    \"data\": \"User KYC submitted successfully\"\r\n}"
+				}
+			]
+		},
+		{
+			"name": "Transactions List",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{url}}/transactions?page=1",
+					"host": [
+						"{{url}}"
+					],
+					"path": [
+						"transactions"
+					],
+					"query": [
+						{
+							"key": "page",
+							"value": "1"
+						}
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Success - Empty Transactions",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{url}}/transactions",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"transactions"
+							]
+						}
+					},
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": "{\r\n  \"status\": \"success\",\r\n  \"data\": {\r\n    \"current_page\": 1,\r\n    \"data\": [],\r\n    \"first_page_url\": \"http://127.0.0.1:8000/api/transactions?page=1\",\r\n    \"from\": null,\r\n    \"last_page\": 1,\r\n    \"per_page\": 12,\r\n    \"to\": null,\r\n    \"total\": 0\r\n  }\r\n}"
+				},
+				{
+					"name": "Error - User KYC Approved, Nominee Pending (Mixed State)",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{url}}/transactions",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"transactions"
+							]
+						}
+					},
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": "{\r\n  \"status\": \"error\",\r\n  \"message\": \"KYC forms pending approval\",\r\n  \"data\": \"The following forms are pending: Aadhar Card (Nominee)\",\r\n  \"pending_forms\": [\r\n    \"Aadhar Card (Nominee)\"\r\n  ],\r\n  \"approved_forms\": [\r\n    \"Aadhar Card\"\r\n  ]\r\n}"
+				},
+				{
+					"name": "Error - Both KYC Forms Not Submitted",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{url}}/transactions",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"transactions"
+							]
+						}
+					},
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": "{\r\n  \"status\": \"error\",\r\n  \"message\": \"KYC forms not submitted\",\r\n  \"data\": \"Please submit the following forms: Aadhar Card, Aadhar Card (Nominee)\",\r\n  \"not_submitted_forms\": [\r\n    \"Aadhar Card\",\r\n    \"Aadhar Card (Nominee)\"\r\n  ],\r\n  \"approved_forms\": []\r\n}"
+				},
+				{
+					"name": "Error - KYC Pending (Both Forms)",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{url}}/transactions",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"transactions"
+							]
+						}
+					},
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": "{\r\n  \"status\": \"error\",\r\n  \"message\": \"KYC forms pending approval\",\r\n  \"data\": \"The following forms are pending: Aadhar Card, Aadhar Card (Nominee)\",\r\n  \"pending_forms\": [\r\n    \"Aadhar Card\",\r\n    \"Aadhar Card (Nominee)\"\r\n  ]\r\n}"
+				},
+				{
+					"name": "Success - Transactions List",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{url}}/transactions",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"transactions"
+							]
+						}
+					},
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": "{\r\n  \"status\": \"success\",\r\n  \"data\": {\r\n    \"current_page\": 1,\r\n    \"data\": [\r\n      {\r\n        \"id\": 1,\r\n        \"amount\": \"1000.00\",\r\n        \"charge\": \"10.00\",\r\n        \"trx_type\": \"+\",\r\n        \"trx_id\": \"T123456789\",\r\n        \"remarks\": \"Deposit via Razorpay\",\r\n        \"created_at\": \"2025-01-27T10:30:00.000000Z\",\r\n        \"base_currency\": \"INR\",\r\n        \"currency_symbol\": \"₹\"\r\n      },\r\n      {\r\n        \"id\": 2,\r\n        \"amount\": \"500.00\",\r\n        \"charge\": \"5.00\",\r\n        \"trx_type\": \"-\",\r\n        \"trx_id\": \"T123456790\",\r\n        \"remarks\": \"Gold Purchase\",\r\n        \"created_at\": \"2025-01-26T15:20:00.000000Z\",\r\n        \"base_currency\": \"INR\",\r\n        \"currency_symbol\": \"₹\"\r\n      }\r\n    ],\r\n    \"first_page_url\": \"http://127.0.0.1:8000/api/transactions?page=1\",\r\n    \"from\": 1,\r\n    \"last_page\": 5,\r\n    \"last_page_url\": \"http://127.0.0.1:8000/api/transactions?page=5\",\r\n    \"next_page_url\": \"http://127.0.0.1:8000/api/transactions?page=2\",\r\n    \"path\": \"http://127.0.0.1:8000/api/transactions\",\r\n    \"per_page\": 12,\r\n    \"prev_page_url\": null,\r\n    \"to\": 12,\r\n    \"total\": 50\r\n  }\r\n}"
+				}
+			]
+		},
+		{
+			"name": "Get all Merchants",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{url}}/merchants",
+					"host": [
+						"{{url}}"
+					],
+					"path": [
+						"merchants"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Pending Kyc user",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"url": {
+							"raw": "{{url}}/merchants",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"merchants"
+							]
+						}
+					},
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": "{\r\n    \"status\": \"error\",\r\n    \"message\": \"KYC forms pending approval\",\r\n    \"data\": \"The following forms are pending: Aadhar Card, Aadhar Card (Nominee)\",\r\n    \"pending_forms\": [\r\n        \"Aadhar Card\",\r\n        \"Aadhar Card (Nominee)\"\r\n    ],\r\n    \"approved_forms\": []\r\n}"
+				},
+				{
+					"name": "Get all Merchants filters",
+					"originalRequest": {
+						"method": "GET",
+						"header": [],
+						"body": {
+							"mode": "formdata",
+							"formdata": []
+						},
+						"url": {
+							"raw": "{{url}}/merchants?search=gold",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"merchants"
+							],
+							"query": [
+								{
+									"key": "search",
+									"value": "gold"
+								}
+							]
+						}
+					},
+					"_postman_previewlanguage": "",
+					"header": [],
+					"cookie": [
+						{
+							"expires": "Invalid Date",
+							"domain": "",
+							"path": ""
+						}
+					],
+					"body": "{\r\n    \"status\": \"success\",\r\n    \"data\": {\r\n        \"current_page\": 1,\r\n        \"data\": [\r\n            {\r\n                \"id\": 1,\r\n                \"merchant_id\": \"KPGP/MRCH/25001\",\r\n                \"business_name\": \"Golden Jewelers Pvt Ltd\",\r\n                \"owner_name\": \"Rajesh Kumar\",\r\n                \"email\": \"rajesh@goldenjewelers.com\",\r\n                \"phone\": \"+919876543210\",\r\n                \"location\": {\r\n                    \"address\": \"Shop No. 15, Ground Floor, Zaveri Bazaar\",\r\n                    \"business_address\": \"Shop No. 15, Ground Floor, Zaveri Bazaar\",\r\n                    \"city\": \"Mumbai\",\r\n                    \"state\": \"Maharashtra\",\r\n                    \"zip_code\": \"400001\",\r\n                    \"country\": \"India\",\r\n                    \"country_code\": \"IN\"\r\n                },\r\n                \"image\": \"http://127.0.0.1:8000/assets/admin/img/gold_log.png\"\r\n            }\r\n        ],\r\n        \"first_page_url\": \"http://127.0.0.1:8000/api/merchants?page=1\",\r\n        \"from\": 1,\r\n        \"last_page\": 1,\r\n        \"last_page_url\": \"http://127.0.0.1:8000/api/merchants?page=1\",\r\n        \"links\": [\r\n            {\r\n                \"url\": null,\r\n                \"label\": \"&laquo; Previous\",\r\n                \"active\": false\r\n            },\r\n            {\r\n                \"url\": \"http://127.0.0.1:8000/api/merchants?page=1\",\r\n                \"label\": \"1\",\r\n                \"active\": true\r\n            },\r\n            {\r\n                \"url\": null,\r\n                \"label\": \"Next &raquo;\",\r\n                \"active\": false\r\n            }\r\n        ],\r\n        \"next_page_url\": null,\r\n        \"path\": \"http://127.0.0.1:8000/api/merchants\",\r\n        \"per_page\": 15,\r\n        \"prev_page_url\": null,\r\n        \"to\": 1,\r\n        \"total\": 1\r\n    }\r\n}"
+				}
+			]
+		},
+		{
+			"name": "Add Bank Account",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"bank_name\": \"HDFC Bank\",\r\n    \"account_holder_name\": \"Rajesh Kumar\",\r\n    \"account_number\": \"12345678901234\",\r\n    \"confirm_account_number\": \"12345678901234\",\r\n    \"ifsc_code\": \"HDFC0001234\",\r\n    \"account_type\": \"savings\",\r\n    \"branch_name\": \"Mumbai Main Branch\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{url}}/bank-accounts",
+					"host": [
+						"{{url}}"
+					],
+					"path": [
+						"bank-accounts"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Duplicate Account:",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"bank_name\": \"HDFC Bank\",\r\n    \"account_holder_name\": \"Rajesh Kumar\",\r\n    \"account_number\": \"12345678901234\",\r\n    \"confirm_account_number\": \"12345678901234\",\r\n    \"ifsc_code\": \"HDFC0001234\",\r\n    \"account_type\": \"savings\",\r\n    \"branch_name\": \"Mumbai Main Branch\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/bank-accounts",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"bank-accounts"
+							]
+						}
+					},
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": "{\r\n    \"status\": \"error\",\r\n    \"message\": \"This bank account is already added\"\r\n}"
+				},
+				{
+					"name": "Invalid IFSC:",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"bank_name\": \"HDFC Bank\",\r\n    \"account_holder_name\": \"Rajesh Kumar\",\r\n    \"account_number\": \"12345678901234\",\r\n    \"confirm_account_number\": \"12345678901234\",\r\n    \"ifsc_code\": \"HDFC0001234\",\r\n    \"account_type\": \"savings\",\r\n    \"branch_name\": \"Mumbai Main Branch\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/bank-accounts",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"bank-accounts"
+							]
+						}
+					},
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": "{\r\n    \"status\": \"error\",\r\n    \"message\": [\r\n        \"Invalid IFSC code format. It should be 11 characters (e.g., HDFC0001234)\"\r\n    ]\r\n}"
+				}
+			]
+		},
+		{
+			"name": "Update Bank Account",
+			"request": {
+				"method": "PUT",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"bank_name\": \"ICICI Bank\",\r\n    \"account_holder_name\": \"Rajesh Kumar\",\r\n    \"account_number\": \"12345678901234\",\r\n    \"confirm_account_number\": \"12345678901234\",\r\n    \"ifsc_code\": \"ICIC0001234\",\r\n    \"account_type\": \"current\",\r\n    \"branch_name\": \"Delhi Branch\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{url}}/bank-accounts/1",
+					"host": [
+						"{{url}}"
+					],
+					"path": [
+						"bank-accounts",
+						"1"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Cannot Edit Verified Account:",
+					"originalRequest": {
+						"method": "PUT",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"bank_name\": \"ICICI Bank\",\r\n    \"account_holder_name\": \"Rajesh Kumar\",\r\n    \"account_number\": \"12345678901234\",\r\n    \"confirm_account_number\": \"12345678901234\",\r\n    \"ifsc_code\": \"ICIC0001234\",\r\n    \"account_type\": \"current\",\r\n    \"branch_name\": \"Delhi Branch\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/bank-accounts/1",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"bank-accounts",
+								"1"
+							]
+						}
+					},
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": "{\r\n    \"status\": \"error\",\r\n    \"message\": \"Cannot edit verified bank account. Please add a new one.\"\r\n}"
+				}
+			]
+		},
+		{
+			"name": "Delete Bank Account",
+			"request": {
+				"method": "DELETE",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": ""
+				},
+				"url": {
+					"raw": "{{url}}/bank-accounts/1",
+					"host": [
+						"{{url}}"
+					],
+					"path": [
+						"bank-accounts",
+						"1"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Success Bank Account",
+					"originalRequest": {
+						"method": "DELETE",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": ""
+						},
+						"url": {
+							"raw": "{{url}}/bank-accounts/1",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"bank-accounts",
+								"1"
+							]
+						}
+					},
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": "{\r\n    \"status\": \"success\",\r\n    \"data\": \"Bank account deleted successfully\"\r\n}"
+				},
+				{
+					"name": "Cannot Delete Primary Account:",
+					"originalRequest": {
+						"method": "DELETE",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": ""
+						},
+						"url": {
+							"raw": "{{url}}/bank-accounts/1",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"bank-accounts",
+								"1"
+							]
+						}
+					},
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": "{\r\n    \"status\": \"error\",\r\n    \"message\": \"Cannot delete primary account. Please set another account as primary first.\"\r\n}"
+				}
+			]
+		},
+		{
+			"name": "Content Pages",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{url}}/content/pages",
+					"host": [
+						"{{url}}"
+					],
+					"path": [
+						"content",
+						"pages"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Content Individual Pages",
+			"request": {
+				"method": "GET",
+				"header": [],
+				"url": {
+					"raw": "{{url}}/content/privacy-policy",
+					"host": [
+						"{{url}}"
+					],
+					"path": [
+						"content",
+						"privacy-policy"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "Convert Gold or Money",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"type\": \"grams_to_inr\",\r\n    \"amount\": \"0.5\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{url}}/gold/sell/convert",
+					"host": [
+						"{{url}}"
+					],
+					"path": [
+						"gold",
+						"sell",
+						"convert"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "grams to inr",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"type\": \"grams_to_inr\",\r\n    \"amount\": \"0.5\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/gold/sell/convert",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"gold",
+								"sell",
+								"convert"
+							]
+						}
+					},
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": "{\r\n    \"status\": \"success\",\r\n    \"data\": {\r\n        \"grams\": \"2.500000\",\r\n        \"gross_amount\": \"16712.50\",\r\n        \"gst_amount\": \"501.38\",\r\n        \"net_amount\": \"16211.12\",\r\n        \"gold_price_per_gram\": \"6685.00\"\r\n    }\r\n}"
+				},
+				{
+					"name": "inr to grmas",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"type\": \"inr_to_grams\",\r\n    \"amount\": \"10000\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/gold/sell/convert",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"gold",
+								"sell",
+								"convert"
+							]
+						}
+					},
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": "{\r\n    \"status\": \"success\",\r\n    \"data\": {\r\n        \"grams\": \"1.542547\",\r\n        \"gross_amount\": \"10309.28\",\r\n        \"gst_amount\": \"309.28\",\r\n        \"net_amount\": \"10000.00\",\r\n        \"gold_price_per_gram\": \"6685.00\"\r\n    }\r\n}"
+				}
+			]
+		},
+		{
+			"name": "Sell Gold",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"gold_grams\": \"0.2\",\r\n    \"payment_method\": \"bank_transfer\",\r\n    \"bank_account_id\": 2\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{url}}/gold/sell",
+					"host": [
+						"{{url}}"
+					],
+					"path": [
+						"gold",
+						"sell"
+					]
+				}
+			},
+			"response": [
+				{
+					"name": "Sell Gold with bank transfer",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"gold_grams\": \"2.5\",\r\n    \"payment_method\": \"bank_transfer\",\r\n    \"bank_account_id\": 1\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/gold/sell",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"gold",
+								"sell"
+							]
+						}
+					},
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": "{\r\n    \"status\": \"success\",\r\n    \"data\": {\r\n        \"trx_id\": \"P123456789012\",\r\n        \"gold_grams\": \"2.500000\",\r\n        \"gross_amount\": \"16712.50\",\r\n        \"gst_amount\": \"501.38\",\r\n        \"gst_percentage\": \"3.00\",\r\n        \"tds_amount\": \"167.13\",\r\n        \"tds_percentage\": \"1.00\",\r\n        \"tcs_amount\": \"0.00\",\r\n        \"tcs_percentage\": \"0.00\",\r\n        \"total_deductions\": \"668.51\",\r\n        \"net_amount\": \"16043.99\",\r\n        \"payout_method\": \"Bank Transfer\",\r\n        \"payment_method\": \"bank_transfer\",\r\n        \"status\": \"pending\",\r\n        \"message\": \"Gold sell request created successfully. Waiting for admin approval.\"\r\n    }\r\n}"
+				},
+				{
+					"name": "Sell Gold with UPI",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"gold_grams\": \"1.5\",\r\n    \"payment_method\": \"upi\",\r\n    \"upi_id\": \"rajesh@oksbi\"\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/gold/sell",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"gold",
+								"sell"
+							]
+						}
+					},
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": "{\r\n    \"status\": \"success\",\r\n    \"data\": {\r\n        \"trx_id\": \"P123456789013\",\r\n        \"gold_grams\": \"1.500000\",\r\n        \"gross_amount\": \"10027.50\",\r\n        \"gst_amount\": \"300.83\",\r\n        \"gst_percentage\": \"3.00\",\r\n        \"tds_amount\": \"100.28\",\r\n        \"tds_percentage\": \"1.00\",\r\n        \"tcs_amount\": \"0.00\",\r\n        \"tcs_percentage\": \"0.00\",\r\n        \"total_deductions\": \"401.11\",\r\n        \"net_amount\": \"9626.39\",\r\n        \"payout_method\": \"UPI\",\r\n        \"payment_method\": \"upi\",\r\n        \"status\": \"pending\",\r\n        \"message\": \"Gold sell request created successfully. Waiting for admin approval.\"\r\n    }\r\n}"
+				},
+				{
+					"name": "Sell Gold with Razorpay (Bank Account)",
+					"originalRequest": {
+						"method": "POST",
+						"header": [],
+						"body": {
+							"mode": "raw",
+							"raw": "{\r\n    \"gold_grams\": \"3.0\",\r\n    \"payment_method\": \"razorpay\",\r\n    \"bank_account_id\": 1\r\n}",
+							"options": {
+								"raw": {
+									"language": "json"
+								}
+							}
+						},
+						"url": {
+							"raw": "{{url}}/gold/sell",
+							"host": [
+								"{{url}}"
+							],
+							"path": [
+								"gold",
+								"sell"
+							]
+						}
+					},
+					"_postman_previewlanguage": null,
+					"header": null,
+					"cookie": [],
+					"body": null
+				}
+			]
+		},
+		{
+			"name": "Convert Amount to Gold",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"amount\": \"10000\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{url}}/gold/buy/convert",
+					"host": [
+						"{{url}}"
+					],
+					"path": [
+						"gold",
+						"buy",
+						"convert"
+					]
+				}
+			},
+			"response": []
+		},
+		{
+			"name": "buy Gold",
+			"request": {
+				"method": "POST",
+				"header": [],
+				"body": {
+					"mode": "raw",
+					"raw": "{\r\n    \"amount\": \"10000\",\r\n    \"gateway_id\": 10,\r\n    \"supported_currency\": \"INR\"\r\n}",
+					"options": {
+						"raw": {
+							"language": "json"
+						}
+					}
+				},
+				"url": {
+					"raw": "{{url}}/gold/buy",
+					"host": [
+						"{{url}}"
+					],
+					"path": [
+						"gold",
+						"buy"
+					]
+				}
+			},
+			"response": []
+		}
+	],
+	"auth": {
+		"type": "bearer",
+		"bearer": [
+			{
+				"key": "token",
+				"value": "{{jwt_token}}",
+				"type": "string"
+			}
+		]
+	},
+	"event": [
+		{
+			"listen": "prerequest",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		},
+		{
+			"listen": "test",
+			"script": {
+				"type": "text/javascript",
+				"packages": {},
+				"requests": {},
+				"exec": [
+					""
+				]
+			}
+		}
+	]
+}
